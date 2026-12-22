@@ -1,21 +1,19 @@
 backend:
-  name: github
-  repo: unclejeffconcept/unclejeffconcept-website
-  branch: main
-  base_url: https://api.netlify.com
-  auth_endpoint: auth
-
+name: github
+repo: unclejeffconcept/unclejeffconcept-website
+branch: main
+base_url: https://api.netlify.com
+auth_endpoint: auth
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
-
 collections:
-    - name: "blog"
-    label: "Blog Posts"
-    folder: "posts"
-    create: true
-    slug: "{{slug}}"
-    fields:
-            - {label: "Title", name: "title", widget: "string"}
-            - {label: "Date", name: "date", widget: "datetime"}
-            - {label: "Cover Image", name: "image", widget: "image", required: false}
-            - {label: "Body", name: "body", widget: "markdown"}
+- name: "blog"
+label: "Blog Posts"
+folder: "posts"
+create: true
+slug: "{{slug}}"
+fields:
+- {label: "Title", name: "title", widget: "string"}
+- {label: "Date", name: "date", widget: "datetime"}
+- {label: "Cover Image", name: "image", widget: "image", required: false}
+- {label: "Body", name: "body", widget: "markdown"}
