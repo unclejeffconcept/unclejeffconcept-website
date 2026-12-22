@@ -3,17 +3,26 @@ backend:
   repo: unclejeffconcept/unclejeffconcept-website
   branch: main
 
-media_folder: "images"
-public_folder: "/images"
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
 
 collections:
-    - name: "blog"
-    label: "Blog Posts"
-    folder: "posts"
+    - name: blog
+    label: Blog Posts
+    folder: posts
     create: true
     slug: "{{slug}}"
     fields:
-            - {label: "Title", name: "title", widget: "string"}
-            - {label: "Date", name: "date", widget: "datetime"}
-            - {label: "Cover Image", name: "image", widget: "image", required: false}
-            - {label: "Body", name: "body", widget: "markdown"}
+            - label: Title
+        name: title
+        widget: string
+            - label: Date
+        name: date
+        widget: datetime
+            - label: Cover Image
+        name: image
+        widget: image
+        required: false
+            - label: Body
+        name: body
+        widget: markdown
