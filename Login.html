@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Login - Uncle Jeff Concept</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0f172a;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#fff}
+.card{background:#fff;color:#111;width:100%;max-width:420px;border-radius:20px;padding:28px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.logo{text-align:center;font-size:28px;font-weight:900;color:#0f172a}
+.logo span{color:#f59e0b}
+.sub{text-align:center;color:#666;font-size:13px;margin:8px 0 20px}
+label{font-size:13px;font-weight:700;margin-top:14px;display:block}
+input{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px;margin-top:6px;font-size:15px}
+input:focus{border-color:#f59e0b;outline:none}
+button{width:100%;padding:14px;border:none;border-radius:10px;background:#f59e0b;color:#000;font-weight:900;font-size:16px;margin-top:20px;cursor:pointer}
+button:hover{background:#eab308}
+.link{text-align:center;margin-top:14px;font-size:13px;color:#2563eb;cursor:pointer;font-weight:700}
+.msg{text-align:center;margin-top:12px;font-size:13px;font-weight:700}
+.error{color:red}.success{color:green}
+.dash{display:none}
+.progress{height:14px;background:#eee;border-radius:20px;overflow:hidden;margin:10px 0}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#22c55e)}
+.box{background:#f8fafc;border-radius:12px;padding:14px;margin-top:12px;font-size:14px;line-height:1.6}
+.back{text-align:center;margin-top:16px}
+.back a{color:#666;font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+<div id="authBox">
+<img src="logo.jpg" style="width:100px; max-width:80%; border-radius:12px; display:block; margin:0 auto 15px;">
+<div class="logo">UNCLE JEFF <span>CONCEPT</span></div>
+<p class="sub" id="formTitle">Client Login - Track Your Project</p>
+<label>Email Address</label>
+<input type="email" id="email" placeholder="e.g client@gmail.com">
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter password">
+<label id="codeLabel" style="display:none">Project Code</label>
+<input type="text" id="projectCode" placeholder="e.g JEFF001" style="display:none">
+<button id="mainBtn">LOGIN TO MY PROJECT</button>
+<p class="link" id="toggleLink">New client? Create account here</p>
+<p class="msg" id="msg"></p>
+</div>
+
+<div id="dash" class="dash">
+<div class="logo">Hello, Client 👋</div>
+<p class="sub" id="clientEmail"></p>
+<div class="box"><b>Project:</b> No project found<br><b>Project Code:</b> <span id="showCode">JEFF02</span><br><b>Status:</b> No project found</div>
+<h3 style="margin-top:16px">Progress: 0% Done</h3>
+<div class="progress"><div class="bar"></div></div>
+<div class="box">⬜Architectural---none<br>⬜ Structural---none<br>⬜ Electrical---none<br>⬜ Mechanical---none</div>
+<button id="logoutBtn" style="background:#111;color:#fff">LOGOUT</button>
+</div>
+<div class="back"><a href="index.html">← Back to Home</a></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBrWJTYyMyBMYrMqzSF9LuyeMErzmL8qUM",
+  authDomain: "unclejeffconcept.firebaseapp.com",
+  projectId: "unclejeffconcept",
+  storageBucket: "unclejeffconcept.firebasestorage.app",
+  messagingSenderId: "929818061419",
+  appId: "1:929818061419:web:3d149e58ff2a6309181f2e"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+let isSignup = false;
+const msg = document.getElementById('msg');
+
+document.getElementById('toggleLink').onclick = () => {
+  isSignup = !isSignup;
+  document.getElementById('formTitle').innerText = isSignup ? "Create Client Account" : "Client Login - Track Your Project";
+  document.getElementById('mainBtn').innerText = isSignup ? "CREATE MY ACCOUNT" : "LOGIN TO MY PROJECT";
+  document.getElementById('toggleLink').innerText = isSignup ? "Already have account? Login here" : "New client? Create account here";
+  document.getElementById('codeLabel').style.display = isSignup ? 'block' : 'none';
+  document.getElementById('projectCode').style.display = isSignup ? 'block' : 'none';
+};
+
+document.getElementById('mainBtn').onclick = async () => {
+  const email = document.getElementById('email').value.trim();
+  const pass = document.getElementById('password').value.trim();
+  const code = document.getElementById('projectCode').value.trim() || "JEFF001";
+  if(!email || !pass){ msg.className='msg error'; msg.innerText='Please enter email and password'; return; }
+  msg.className='msg'; msg.innerText='Please wait...';
+  try{
+    if(isSignup){
+      await createUserWithEmailAndPassword(auth, email, pass);
+      localStorage.setItem('ujc_code', code);
+      msg.className='msg success'; msg.innerText='Account created! Logging you in...';
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+  } catch(e){
+    msg.className='msg error';
+    msg.innerText = e.message.replace('Firebase: ','');
+  }
+};
+
+document.getElementById('logoutBtn').onclick = async () => { await signOut(auth); };
+
+onAuthStateChanged(auth, (user) => {
+  if(user){
+    document.getElementById('authBox').style.display='none';
+    document.getElementById('dash').style.display='block';
+    document.getElementById('clientEmail').innerText = user.email;
+    const saved = localStorage.getItem('ujc_code');
+    if(saved) document.getElementById('showCode').innerText = saved;
+  } else {
+    document.getElementById('authBox').style.display='block';
+    document.getElementById('dash').style.display='none';
+  }
+});
+</script>
+</body>
+</html>

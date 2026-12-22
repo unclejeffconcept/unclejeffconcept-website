@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WHHTN3TB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script> 
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNCLE JEFF CONCEPT - Architectural Design</title>
+<style>
+body{font-family:Arialbold;margin:0;background:#f4f4f4;color:#222}
+header{background:#111;color:hwb(0 93% 7%);padding:30px 18px;text-align:center}
+header h1{margin:0;font-size:27px;letter-spacing:1px;font-weight:900;text-transform:uppercase;text-shadow:2px 2px 0#0800ff;animation:slideLeftRight 1s ease-in-out infinite alternate}
+@keyframes slideLeftRight{from{transform:translateX(-12px)}to{transform:translateX(12px)}}
+header p{color:#ffcc00;font-weight:bold;margin-top:8px}
+.hero{background:#ffcc00;padding:20px 18px;text-align:center}
+.hero h2{margin:0;font-size:22px}
+.hero p{margin:8px 0}
+.card{background:white;margin:14px;padding:18px;border-radius:14px}
+.card h3{margin-top:0}
+.service{border-left:4px solid #ffcc00;padding-left:12px;margin:14px 0}
+.service b{font-size:17px}
+.price{color:green;font-weight:bold}
+@keyframes floatBtn{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.15)}}
+@keyframes marquee{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.marquee{background:#111;color:#ffcc00;overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:bold;font-size:15px}
+.marquee span{display:inline-block;animation:marquee 12s linear infinite}
+.fade{animation:fadeIn 0.8s ease both}
+.slider{position:relative;width:100%;height:280px;overflow:hidden;border-radius:12px;margin-bottom:10px}
+.slider img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:none}
+.slider img.active{display:block}
+.float-wa{position:fixed;bottom:20px;right:18px;z-index:999;background:#25D366;color:white;width:65px;height:65px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.3);animation:floatBtn 1s ease-in-out infinite}
+.btn{display:block;text-align:center;background:#25D366;color:white;padding:15px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:18px;margin:12px 0}
+.btn2{display:block;text-align:center;background:black;color:white;padding:14px;border-radius:10px;text-decoration:none;font-weight:bold;margin:12px 0}
+footer{background:#111;color:#ccc;padding:18px;text-align:center;font-size:14px}
+/* Hamburger Menu */
+.menu-btn{position:fixed;top:15px;left:15px;z-index:999;background:#ffcc00;color:#000;font-size:24px;font-weight:900;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.menu-box{position:fixed;top:65px;left:15px;z-index:998;background:white;width:230px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,0.3);display:none;overflow:hidden}
+.menu-box a{display:block;padding:14px 18px;text-decoration:none;color:#111;font-weight:700;border-bottom:1px solid #eee;font-size:16px}
+.menu-box a:hover{background:#ffcc00}
+.menu-box a:last-child{border-bottom:none}
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="menu-box" id="menuBox">
+<a href="index.html">🏠 Home</a>
+  <a href="blog.html">📰 Blog - BuildSmart Naija</a>
+<a href="https://paystack.shop/pay/4lznjn9bsj">💳 Make Payment</a>
+<a href="login.html">📁 Check Client Project</a>
+<a href="https://api.whatsapp.com/send?phone=2348103653367&text=Hello%20Uncle%20Jeff%20Concept%2C%20I%20want%20to%20drop%20a%20review%20for%20your%20work">⭐ Reviews</a>
+</div>
+<header>
+<img src="logo.jpg" style="width:100px; max-width:90%; border-radius:12px; display:block; margin:0 auto 10px;">
+<h1>UNCLE JEFF CONCEPT</h1>
+<p>Website design for your businesses • Architectural • Structural • Electrical & Mechanical Design</p>
+<p style="color:white;font-weight:normal">Motto: Designs That Build Dreams</p>
+</header>
+<div class="marquee"><span>We Design • We Build • We Deliver • Architectural • Structural • Electrical • Mechanical • See Your House Before You Build •</span></div>
+<div class="hero">
+<h2>Need a Building Design?</h2>
+<p>We design your house, duplex, shop or estate from plan to completion.</p>
+<a class="btn" href="https://api.whatsapp.com/send?phone=2348103653367&text=Hello%20Uncle%20Jeff%20Concept%2C%20I%20want%20a%20building%20design">💬 Chat on WhatsApp Now</a>
+</div>
+<div class="card fade work">
+<h3>🏠 Our Recent Works</h3>
+<div class="slider">
+<img src="pic1.jpg">
+<img src="pic2.jpg">
+<img src="pic3.jpg">
+<img src="pic4.jpg">
+<img src="pic5.jpg">
+<img src="pic6.jpg"> 
+<img src="pic7.jpg">
+<img src="pic8.jpg">
+<img src="pic9.jpg">
+<img src="pic11.jpg">
+</div>
+<b>Modern 2-Storey Duplex • White & Orange Family Duplex • Modern 3-Bedroom Bungalow - All Full Design + 3D</b>
+<div class="card fade" style="background:#ffcc00; text-align:center">
+<h3>📰 BuildSmart Naija - Our Blog</h3>
+<p>Learn how much it costs to design & build in Nigeria. No wahala, we explain am simple.</p>
+<p><b>1.</b> How Much To Design A 3 Bedroom Bungalow?</p>
+<p><b>2.</b> Why Full Working Drawing Saves You ₦95,000</p>
+<p><b>3.</b> How Much Does A Business Website Cost?</p>
+<a class="btn" href="blog.html">📖 Read All Articles</a>
+</div>
+<p>Want a design like this for your land? Tap below.</p>
+<a class="btn" href="https://api.whatsapp.com/send?phone=2348103653367&text=Hello%20Uncle%20Jeff%20Concept%2C%20I%20saw%20your%20designs%20and%20I%20want%20one">💬 I Want This Design</a>
+</div>
+<div class="card fade">
+<h3>Our Services</h3>
+<div class="service"><b>1. Website Design</b><br>for your different type of businesses<br><span class="price">Tap WhatsApp for Quote</span></div>
+<div class="service"><b>2. Architectural Design</b><br>Floor plans, 3D views, Day & Night renders, Approval drawings<br><span class="price">Tap WhatsApp for Quote</span></div>
+<div class="service"><b>3. Structural Design</b><br>Strong foundation, beams, columns & structural calculations<br><span class="price">Tap WhatsApp for Quote</span></div>
+<div class="service"><b>4. Electrical Design</b><br>House wiring plan, lighting, sockets, load calculations<br><span class="price">Tap WhatsApp for Quote</span></div>
+<div class="service"><b>5. Mechanical Design</b><br>Plumbing, water supply, drainage, HVAC design<br><span class="price">Tap WhatsApp for Quote</span></div>
+</div>
+<div class="card fade">
+<h3>Why Choose Us?</h3>
+✅ Fast delivery<br>
+✅ Designs approved for building approval<br>
+✅ 3D view before you build - see your house before you spend<br>
+✅ We work for clients in Enugu, Abuja & all Nigeria
+</div>
+<div class="card fade" style="background:#ffcc00; text-align:center">
+<h3>🧮 Design Cost Estimator</h3>
+<p>Know your design price instantly!</p>
+<p>What design do you need?</p>
+<select id="designType" style="padding:14px; width:90%; border-radius:10px; border:none; font-size:16px; text-align:center">
+<option value="60000">Architectural Design - ₦60,000</option>
+<option value="75000">Structural Design - ₦75,000</option>
+<option value="60000">Electrical Design - ₦60,000</option>
+<option value="60000">Mechanical Design - ₦60,000</option>
+<option value="160000">Full Working Drawing (All 4) - ₦160,000</option>
+<option value="50000">Website Design - ₦50,000</option> 
+</select>
+<br><br>
+<button onclick="calcCost()" style="background:black; color:white; padding:14px 25px; border:none; border-radius:10px; font-size:18px; font-weight:bold">Calculate Price</button>
+<h2 id="price" style="color:black"></h2>
+<p style="font-size:13px">This is just a promo price to our customers and we still deliver the best! Price may vary with the building type and number of spaces.</p>
+<a class="btn" href="https://api.whatsapp.com/send?phone=2348103653367&text=Hello%20Uncle%20Jeff%20Concept%2C%20I%20want%20a%20design%20quote">💬 Get Exact Quote on WhatsApp</a>
+</div>
+<a class="btn" href="https://api.whatsapp.com/send?phone=2348103653367&text=Hello%20Uncle%20Jeff%20Concept%2C%20I%20used%20your%20cost%20estimator">💬 Get Exact Quote on WhatsApp</a>
+</>
+<div class="card fade">
+<div class="card fade">
+<h3>⭐ What Our Customers Say</h3>
+<div style="background:#f5f5f5; padding:15px; border-radius:12px; margin-bottom:12px; text-align:left">
+<p>⭐⭐⭐⭐⭐</p>
+<p>"Uncle Jeff designed my 3-bedroom perfectly, very neat work. I recommend him."</p>
+<p><b>- Mr. Chinedu, Enugu</b></p>
+</div>
+<div style="background:#f5f5f5; padding:15px; border-radius:12px; margin-bottom:12px; text-align:left">
+<p>⭐⭐⭐⭐⭐</p>
+<p>"Fast and reliable, he delivered my design before time."</p>
+<p><b>- Mrs. Ada, Abuja</b></p>
+</div>
+<div style="background:#f5f5f5; padding:15px; border-radius:12px; text-align:left">
+<p>⭐⭐⭐⭐⭐</p>
+<p>"Best architectural design I have seen. Very professional."</p>
+<p><b>- Mr. Tunde, Lagos</b></p>
+</div>
+<br>
+<a class="btn" href="https://api.whatsapp.com/send?phone=2348103653367&text=Hello%20Uncle%20Jeff%20Concept%2C%20I%20want%20to%20drop%20a%20review%20for%20your%20work">⭐ Drop Your Own Review</a>
+</div>
+<h3>How To Order</h3>
+<b>Step 1:</b> Tap WhatsApp button<br>
+<b>Step 2:</b> Tell us what you want - e.g. "4-bedroom duplex"<br>
+<b>Step 3:</b> We send you price and start your design
+<a class="btn" href="https://api.whatsapp.com/send?phone=2348103653367&text=Hello%20Uncle%20Jeff%20Concept%2C%20I%20want%20a%20building%20design">💬 Order On WhatsApp</a>
+<a class="btn2" href="login.html">🔐 Client Login - Track My Project</a>
+<a class="btn2" href="https://paystack.shop/pay/4lznjn9bsj">Pay ₦50,000 - Website Design</a>
+<a class="btn2" href="tel:+2348103653367">📞 Call 0810 365 3367</a>
+</div>
+<div class="card fade">
+<h3>Visit Us</h3>
+📍 No. 19 Mount Street, Enugu State, Nigeria<br>
+📱 WhatsApp: 0810 365 3367 * 08156120627 * 09024204968<br>
+🕒 Open: Mon - Sat, 8am - 6pm
+</div>
+<footer>
+© 2026 UNCLE JEFF CONCEPT<br>
+Architectural • Structural • Electrical • Mechanical Design
+</footer>
+<a class="float-wa" href="https://api.whatsapp.com/send?phone=2348103653367&text=Hello%20Uncle%20Jeff%20Concept%2C%20I%20want%20a%20building%20design">💬</a>
+<script>
+let pics = document.querySelectorAll('.slider img');
+let i = 0;
+pics[0].classList.add('active');
+setInterval(function(){
+pics[i].classList.remove('active');
+i = (i+1) % pics.length;
+pics[i].classList.add('active');
+}, 3000);
+</script>
+<script>
+function calcCost(){
+let price = Number(document.getElementById("designType").value);
+document.getElementById("price").innerHTML = "Estimated Price = ₦" + price.toLocaleString();
+}
+function toggleMenu(){
+var menu = document.getElementById("menuBox");
+if(menu.style.display === "block"){
+menu.style.display = "none";
+} else {
+menu.style.display = "block";
+}
+}
+</script>
+</body>
+</html>
