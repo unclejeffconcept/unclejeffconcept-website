@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build Smart Naija - Build Smart Naija-Blog | Cost of Building in Nigeria</title>
-<meta name="description" content="Build Smart Naija by Uncle Jeff Concept. Learn how to build smart, strong and affordable houses anywhere in Nigeria. Cost of building, house designs and building tips.">
+<title>Build Smart Naija Blog - By Uncle Jeff Concept | Cost of Building in Nigeria</title>
+<meta name="description" content="Build Smart Naija Blog by Uncle Jeff Concept. Learn how to build smart, strong and affordable houses anywhere in Nigeria.">
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f8f8f8;color:#222}
 header{background:#0A1F44;color:#fff;padding:20px;text-align:center}
@@ -28,8 +28,8 @@ header a{color:#C9A227;text-decoration:none;margin:0 10px;font-weight:700}
 </head>
 <body>
 <header>
-<h1>Build Smart Naija-Blog</h1>
-<p>Build Smart Naija - Build Smart, Strong & Affordable Houses in Nigeria</p>
+<h1>Build Smart Naija Blog</h1>
+<p>By Uncle Jeff Concept - Build Smart, Strong & Affordable Houses in Nigeria</p>
 <a href="index.html">Home</a>
 <a href="blog.html">Blog</a>
 <a href="about.html">About Me</a>
@@ -44,7 +44,7 @@ header a{color:#C9A227;text-decoration:none;margin:0 10px;font-weight:700}
 function slugify(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 async function load(){
   try{
-    const res = await fetch('https://api.github.com/repos/unclejeffconcept/unclejeffconcept-website/contents/posts');
+    const res = await fetch('https://api.github.com/repos/unclejeffconcept/unclejeffconcept.github.io/contents/posts');
     const files = await res.json();
     document.getElementById('loading').style.display='none';
     if(!Array.isArray(files) || files.length===0){
@@ -78,8 +78,7 @@ async function load(){
       const slug = slugify(title);
       if(isSingle && slug !== wanted) continue;
       const postLink = 'https://unclejeffconcept.com.ng/blog.html#' + slug;
-      const waLink = 'https://wa.me/?text=' + encodeURIComponent('Read this from Build Smart Naija - Uncle Jeff Concept: ' + title + ' 👇 ' + postLink);
-      // Read More logic: on list page, show only first 350 characters
+      const waLink = 'https://wa.me/?text=' + encodeURIComponent('Read this from Build Smart Naija Blog: ' + title + ' 👇 ' + postLink);
       let displayBody = body;
       let readMoreBtn = '';
       if(!isSingle && body.length > 350){
@@ -93,4 +92,13 @@ async function load(){
       document.getElementById('posts').appendChild(div);
     }
     if(isSingle && document.getElementById('posts').innerHTML===''){
-      document.getElementById('posts').innerHTML='<p>Post not found. <a href="blog.html">See all posts</a
+      document.getElementById('posts').innerHTML='<p>Post not found. <a href="blog.html">See all posts</a></p>';
+    }
+  }catch(e){
+    document.getElementById('loading').innerHTML='Could not load posts. Please refresh.';
+  }
+}
+load();
+</script>
+</body>
+</html>
