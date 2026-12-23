@@ -7,5 +7,24 @@
 </head>
 <body>
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    CMS.init({
+      config: {
+        backend: { name: 'github', repo: 'unclejeffconcept/unclejeffconcept-website', branch: 'main' },
+        media_folder: 'images/uploads',
+        public_folder: '/images/uploads',
+        collections: [{
+          name: 'blog',
+          label: 'Blog Posts',
+          folder: 'posts',
+          create: true,
+          fields: [
+            { label: 'Title', name: 'title', widget: 'string' },
+            { label: 'Body', name: 'body', widget: 'markdown' }
+          ]
+        }]
+      }
+    });
+  </script>
 </body>
 </html>
