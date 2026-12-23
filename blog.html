@@ -85,11 +85,11 @@ async function load(){
         displayBody = body.slice(0,350) + '...';
         readMoreBtn = '<br><a class="read-btn" href="blog.html#'+slug+'">Read More →</a>';
       }
+      let cleanBody = displayBody.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g,'<br>');
       const div=document.createElement('div');
       div.className='card';
       div.id=slug;
-      let cleanBody = displayBody.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g,'<br>');
-div.innerHTML='<h2>'+title+'</h2><div class="date">'+date+'</div>'+(image?'<img src="'+image+'">':'')+'<div class="body">'+cleanBody+'</div>'+readMoreBtn+'<br><a class="share-btn" href="'+waLink+'" target="_blank">Share This Post on WhatsApp ↗</a>';
+      div.innerHTML='<h2>'+title+'</h2><div class="date">'+date+'</div>'+(image?'<img src="'+image+'">':'')+'<div class="body">'+cleanBody+'</div>'+readMoreBtn+'<br><a class="share-btn" href="'+waLink+'" target="_blank">Share This Post on WhatsApp ↗</a>';
       document.getElementById('posts').appendChild(div);
     }
     if(isSingle && document.getElementById('posts').innerHTML===''){
