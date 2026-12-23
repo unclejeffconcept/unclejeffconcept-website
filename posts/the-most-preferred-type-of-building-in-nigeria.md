@@ -1,6 +1,6 @@
 ---
 title: THE MOST PREFERRED TYPE OF BUILDING IN NIGERIA
-image: /images/uploads/1000417507.jpg
+image: /images/uploads/1000409316.jpg
 ---
 
 Welcome to Build Smart Naija by Uncle Jeff Concept.
