@@ -1,31 +1,10 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin - Uncle Jeff Concept</title>
+  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" type="module"></script>
 </head>
-<body>
-  <script>window.CMS_MANUAL_INIT = true;</script>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-  <script>
-    CMS.init({
-      config: {
-        backend: { name: 'github', repo: 'unclejeffconcept/unclejeffconcept.github.io', branch: 'main', auth_endpoint: 'https://decap-oauth.vercel.app/auth' },
-        media_folder: 'images/uploads',
-        public_folder: '/images/uploads',
-        collections: [{
-          name: 'blog',
-          label: 'Blog Posts',
-          folder: 'posts',
-          create: true,
-          fields: [
-            { label: 'Title', name: 'title', widget: 'string' },
-            { label: 'Body', name: 'body', widget: 'markdown' }
-          ]
-        }]
-      }
-    });
-  </script>
-</body>
+<body></body>
 </html>
