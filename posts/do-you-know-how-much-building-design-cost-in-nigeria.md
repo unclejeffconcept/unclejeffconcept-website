@@ -1,5 +1,6 @@
 ---
 title: Do you know how much building design cost in Nigeria?
+image: /images/uploads/1000453607.jpg
 ---
 
 Do you know how much building design cost in Nigeria?  Short answer: It depends on the size of your building and what drawings you need.  Here is what most people pay in Abuja and Lagos in 2026:  1. Full Architectural Design (Floor Plans + Elevations + Sections + 3D) For a 4-bedroom duplex: N500,000 - N1,500,000 For a 2-bedroom bungalow: N300,000 - N700,000 For a commercial building: 5% - 10% of total construction cost  2. Building Plan Approval Drawings Only This is the set you need for Development Control approval. Usually: N250,000 - N600,000 depending on your location.  3. Structural + Electrical + Mechanical Drawings If you want the full set for construction, add: Structural: N200,000 - N500,000 MEP (Electrical/Plumbing): N150,000 - N400,000  What makes the price go up? - Bigger floor area - 3D design and interior design added - Faster delivery - Location - Abuja and Lagos are higher than other states  What makes it cheaper? - If you already have a sketch / idea - Simple design, no basement, no complex roof  At Uncle Jeff Concept, we give you a free quote before we start - no hidden charges.  Want a quote for your land? Send us your plot size and what you want to build, and we will tell you the exact design cost.  Call / WhatsApp: 08103653367
