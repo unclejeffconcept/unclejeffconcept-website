@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blog - Uncle Jeff Concept</title>
+<title>Blog - UNCLE-JEFF CONCEPT</title>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f8f8f8;color:#222}
 header{background:#0A1F44;color:#fff;padding:20px;text-align:center}
@@ -18,21 +18,26 @@ header a{color:#C9A227;text-decoration:none;margin:0 10px;font-weight:700}
 .body h2,.body h3{color:#0A1F44;font-weight:900}
 #loading{text-align:center;padding:40px;color:#666}
 .btn{display:inline-block;background:#C9A227;color:#0A1F44;padding:10px 18px;border-radius:8px;text-decoration:none;margin-top:10px;font-weight:900}
+.share-btn{display:inline-block;background:#25D366;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;margin-top:10px;margin-left:8px;font-weight:700}
+#showAll{display:none;text-align:center;margin-bottom:15px}
+#showAll a{background:#0A1F44;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
 <header>
-<h1>Uncle Jeff Concept - Blog</h1>
+<h1>UNCLE-JEFF CONCEPT - Blog</h1>
 <a href="index.html">Home</a>
 <a href="blog.html">Blog</a>
 <a href="about.html">About Me</a>
 <a href="admin/">Post New</a>
 </header>
 <div class="container">
+<div id="showAll"><a href="blog.html">← Show All Posts</a></div>
 <div id="loading">Loading posts...</div>
 <div id="posts"></div>
 </div>
 <script>
+function slugify(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 async function load(){
   try{
     const res = await fetch('https://api.github.com/repos/unclejeffconcept/unclejeffconcept-website/contents/posts');
@@ -43,6 +48,8 @@ async function load(){
       return;
     }
     files.sort((a,b)=>b.name.localeCompare(a.name));
+    const wanted = location.hash.replace('#','');
+    if(wanted) document.getElementById('showAll').style.display='block';
     for(const f of files){
       if(!f.name.endsWith('.md')) continue;
       const r = await fetch(f.download_url);
@@ -63,10 +70,18 @@ async function load(){
           if(k.trim()==='image') image=val;
         });
       }
+      const slug = slugify(title);
+      if(wanted && slug !== wanted) continue;
+      const postLink = 'https://unclejeffconcept.com.ng/blog.html#' + slug;
+      const waLink = 'https://wa.me/?text=' + encodeURIComponent('Read this from Uncle Jeff Concept: ' + title + ' 👇 ' + postLink);
       const div=document.createElement('div');
       div.className='card';
-      div.innerHTML='<h2>'+title+'</h2><div class="date">'+date+'</div>'+(image?'<img src="'+image+'">':'')+'<div class="body">'+body.replace(/\n/g,'<br>')+'</div>';
+      div.id=slug;
+      div.innerHTML='<h2>'+title+'</h2><div class="date">'+date+'</div>'+(image?'<img src="'+image+'">':'')+'<div class="body">'+body.replace(/\n/g,'<br>')+'</div><br><a class="share-btn" href="'+waLink+'" target="_blank">Share This Post on WhatsApp ↗</a>';
       document.getElementById('posts').appendChild(div);
+    }
+    if(wanted && document.getElementById('posts').innerHTML===''){
+      document.getElementById('posts').innerHTML='<p>Post not found. <a href="blog.html">See all posts</a></p>';
     }
   }catch(e){
     document.getElementById('loading').innerHTML='Could not load posts. Please refresh.';
