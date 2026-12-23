@@ -1,4 +1,18 @@
-fields:
-    - {label: "Title", name: "title", widget: "string"}
-    - {label: "Featured Image", name: "image", widget: "image"}
-    - {label: "Body", name: "body", widget: "markdown"}
+backend:
+  name: github
+  repo: jeff19963/unclejeffconcept.github.io
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+    - name: "blog"
+    label: "Blog Posts"
+    folder: "_posts"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+            - {label: "Title", name: "title", widget: "string"}
+            - {label: "Featured Image", name: "image", widget: "image", required: false}
+            - {label: "Body", name: "body", widget: "markdown"}
