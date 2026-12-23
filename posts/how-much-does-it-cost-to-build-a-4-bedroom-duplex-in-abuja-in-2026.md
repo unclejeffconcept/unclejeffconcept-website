@@ -1,62 +1,68 @@
 ---
-title: HOW MUCH DOES IT COST TO BUILD A 4-BEDROOM DUPLEX IN ABUJA IN 2026?
+title: HOW MUCH DOES IT COST TO BUILD A 4-BEDROOM DUPLEX IN NIGERIA IN 2026?
 image: /images/uploads/1000400308.jpg
 ---
 
-**How Much Does It Cost To Build A 4-Bedroom Duplex In Abuja In 2026?**
+Welcome to Build Smart Naija by Uncle Jeff Concept.
 
-### _This is the question almost every land owner in Abuja asks us._
+Everybody is asking me - Jeff, how much will it cost me to build a 4-bedroom duplex in Nigeria in 2026?
 
-Short answer: \*\*It depends on your finishing level.\*\*
+Let me tell you the truth. No lies.
 
-Here is the real breakdown:
+\*\*1. CARCASS ONLY - Foundation, Blocks, Roof\*\*
 
-1\. Carcass / Shell Only (No Finishing)
+If you want just the carcass, without finishing:
 
-This is foundation, blockwork, roof, and plastering only
+Budget \*\*N45 Million - N75 Million\*\*
 
-Cost: N45 Million - N70 Million\*\*
+This depends on your land and your design.
 
-Good if you want to finish slowly by yourself.
+\*\*2. STANDARD FINISHING - Good Tiles, POP, Kitchen, Everything\*\*
 
- 2\. Standard Finishing (Most People Choose This)
+If you want a fine house you can pack into immediately:
 
-Good tiles, POP ceiling, aluminium windows, standard kitchen, standard sanitary wares.
+Budget \*\*N90 Million - N140 Million\*\*
 
-Cost: N90 Million - N140 Million\*\*
+\*\*3. LUXURY FINISHING - Premium Style\*\*
 
-This is what most families in Lugbe, Kubwa, and Kuje spend.
+If you want luxury - Lekki, Guzape, Independence Layout style:
 
-3\. Luxury Finishing
+Budget \*\*N150 Million and above\*\*
 
-Imported tiles, smart home, fitted kitchen, luxury bathrooms, interlocking, gate house, landscaping.
+\*\*PRICE BY CITY:\*\*
 
-\*\*Cost: N160 Million - N250 Million+\*\*
+Lagos (Lekki, Ajah) - N110M - N180M for standard finishing
 
-This is for areas like Guzape, Katampe, Maitama, and Asokoro.
+Abuja (Lugbe, Guzape, Katampe) - N100M - N160M
 
-**What Makes The Price Go Up?**
+Enugu (Independence Layout, New Haven, Trans-Ekulu) - N85M - N130M
 
-and:\*\* Sloppy land needs more foundation work
-Design:\*\* Complex roof and big balconies cost more
-Materials:\*\* Prices of cement, iron, and tiles change every month
-Location:\*\* Guzape is not the same as Kuj.
+Port Harcourt (GRA, Peter Odili) - N95M - N145M
 
- **How To Save Money**
+Owerri, Awka, Onitsha, Asaba - N80M - N120M
 
-\- Start with a good architectural design - no waste
-\- Buy materials in bulk when prices drop
-\- Build in stages - carcass first, finishing later
-\- Use a trusted builder who gives you a Bill of Quantities (BOQ) first
+Why the difference? Land price, labour cost, and material transport.
 
-**_At Uncle Jeff Concept_**
+\*\*The price depends on 3 things:\*\*
 
-We don't just design. We give you a \*\*free BOQ\*\* so you know exactly what your building will cost before you start.
+1\. Your land - flat land is cheaper than sloppy land
 
-No hidden charges. No surprises.
+2\. Your design - simple design is cheaper than complex design
 
-\*\*Want a free quote for your plot?\*\*
+3\. Your finishing - standard tiles vs imported tiles
 
-Send us your plot size and location, and we will tell you the exact cost.
+\*\*How To Avoid Being Cheated:\*\*
 
-Call / WhatsApp: 08103653367
+Don't start building without a Bill of Quantities (BOQ). A BOQ tells you the exact cost of cement, blocks, iron, labour - everything - before you start.
+
+That is why at Uncle Jeff Concept, we give you a FREE Bill of Quantities before you start. So you know the exact cost. No surprises. No hidden charges.
+
+\*\*Want Your Free Quote?\*\*
+
+Send me your plot size and location on WhatsApp - Lagos, Abuja, Enugu, Port Harcourt, anywhere in Nigeria.
+
+WhatsApp: 08103653367
+
+I will reply you myself - Uncle Jeff
+
+Follow Build Smart Naija Blog for more building tips!
