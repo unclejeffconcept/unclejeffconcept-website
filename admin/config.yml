@@ -1,17 +1,16 @@
 backend:
   name: github
-  repo: jeff19963/unclejeffconcept.github.io
+  repo: unclejeffconcept/unclejeffconcept.github.io
   branch: main
 
-media_folder: "assets/uploads"
-public_folder: "/assets/uploads"
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
 
 collections:
     - name: "blog"
     label: "Blog Posts"
-    folder: "_posts"
+    folder: "posts"
     create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
             - {label: "Title", name: "title", widget: "string"}
             - {label: "Featured Image", name: "image", widget: "image", required: false}
