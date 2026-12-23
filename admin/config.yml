@@ -1,0 +1,1 @@
+{ backend: { name: github, repo: unclejeffconcept/unclejeffconcept.github.io, branch: main }, media_folder: images/uploads, public_folder: /images/uploads, collections: [{ name: blog, label: Blog Posts, folder: posts, create: true, fields: [{ label: Title, name: title, type: string }, { label: Body, name: body, type: markdown }] }] }
