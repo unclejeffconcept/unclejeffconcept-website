@@ -17,9 +17,7 @@ header a{color:#C9A227;text-decoration:none;margin:0 10px;font-weight:700}
 .card h2{margin:0 0 5px;color:#0A1F44;font-weight:900;font-size:30px;line-height:1.2}
 .date{color:#888;font-size:13px}
 .body{white-space:pre-wrap;line-height:1.6;margin-top:10px}
-.body h2,.body h3{color:#0A1F44;font-weight:900}
 #loading{text-align:center;padding:40px;color:#666}
-.btn{display:inline-block;background:#C9A227;color:#0A1F44;padding:10px 18px;border-radius:8px;text-decoration:none;margin-top:10px;font-weight:900}
 .share-btn{display:inline-block;background:#25D366;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;margin-top:10px;margin-left:8px;font-weight:700}
 .read-btn{display:inline-block;background:#0A1F44;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;margin-top:10px;font-weight:700}
 #showAll{display:none;text-align:center;margin-bottom:15px}
@@ -43,6 +41,10 @@ header a{color:#C9A227;text-decoration:none;margin:0 10px;font-weight:700}
 <script>
 function slugify(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 async function load(){
+  document.getElementById('posts').innerHTML='';
+  document.getElementById('showAll').style.display='none';
+  document.getElementById('loading').style.display='block';
+  document.getElementById('loading').innerHTML='Loading posts...';
   try{
     const res = await fetch('https://api.github.com/repos/unclejeffconcept/unclejeffconcept.github.io/contents/posts');
     const files = await res.json();
@@ -95,11 +97,13 @@ async function load(){
     if(isSingle && document.getElementById('posts').innerHTML===''){
       document.getElementById('posts').innerHTML='<p>Post not found. <a href="blog.html">See all posts</a></p>';
     }
+    window.scrollTo(0,0);
   }catch(e){
     document.getElementById('loading').innerHTML='Could not load posts. Please refresh.';
   }
 }
 load();
+window.addEventListener('hashchange', load);
 </script>
 </body>
 </html>
