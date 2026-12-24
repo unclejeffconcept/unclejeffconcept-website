@@ -3,8 +3,6 @@ title: I LIVE IN USA, CAN I BUILD MY HOUSE IN NIGERIA WITHOUT COMING HOME? YES -
 image: /images/uploads/1000820966.jpg
 ---
 
-I LIVE IN USA, CAN I BUILD MY HOUSE IN NIGERIA WITHOUT COMING HOME? YES - HERE'S HOW
-
 You live in USA and want to build in Nigeria without coming home? Yes, it's possible. Learn how to design, supervise and build your dream house in Nigeria with weekly video updates.
 
 Are you in USA and you want to build your house in Nigeria, but you are afraid?
