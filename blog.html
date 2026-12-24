@@ -67,7 +67,8 @@ async function load(){
       return;
     }
     files.sort((a,b)=>b.name.localeCompare(a.name));
-    const wanted = location.hash.replace('#','');
+    const urlParams = new URLSearchParams(location.search);
+    const wanted = urlParams.get('post') || location.hash.replace('#','');
     const isSingle = wanted !== '';
     if(isSingle) document.getElementById('showAll').style.display='block';
     for(const f of files){
@@ -93,13 +94,13 @@ async function load(){
       }
       const slug = slugify(title);
       if(isSingle && slug !== wanted) continue;
-      const postLink = 'https://unclejeffconcept.com.ng/blog.html#' + slug;
+      const postLink = 'https://unclejeffconcept.com.ng/blog.html?post=' + slug;
       const waLink = 'https://wa.me/?text=' + encodeURIComponent('Read this from Build Smart Naija Blog: ' + title + ' ' + postLink);
       let displayBody = body;
       let readMoreBtn = '';
       if(!isSingle && body.length > 350){
         displayBody = body.slice(0,350) + '...';
-        readMoreBtn = '<br><a class="read-btn" href="blog.html#'+slug+'">Read More</a>';
+        readMoreBtn = '<br><a class="read-btn" href="blog.html?post='+slug+'">Read More</a>';
       }
       let cleanBody = makeBold(displayBody).split('\n').join('<br>');
       const div=document.createElement('div');
@@ -116,7 +117,6 @@ async function load(){
   }
 }
 load();
-window.addEventListener('hashchange', load);
 </script>
 </body>
 </html>
