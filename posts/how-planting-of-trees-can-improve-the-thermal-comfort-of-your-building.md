@@ -1,6 +1,6 @@
 ---
 title: HOW PLANTING OF TREES CAN IMPROVE THE THERMAL COMFORT OF YOUR BUILDING
-image: ''
+image: /images/uploads/1000821543.jpg
 ---
 
 Welcome to Build Smart Naija by Uncle Jeff Concept!
