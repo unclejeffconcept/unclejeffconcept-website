@@ -62,23 +62,22 @@ async function load(){
   document.getElementById('loading').style.display='block';
   document.getElementById('loading').innerHTML='Loading posts...';
   try{
-    const res = await fetch('https://api.github.com/repos/unclejeffconcept/unclejeffconcept.github.io/contents/posts');
-    const files = await res.json();
+    const listRes = await fetch('posts.json');
+    const files = await listRes.json();
     document.getElementById('loading').style.display='none';
     if(!Array.isArray(files) || files.length===0){
       document.getElementById('posts').innerHTML='<p>No posts yet.</p>';
       return;
     }
-    files.sort((a,b)=>b.name.localeCompare(a.name));
+    files.sort().reverse();
     const urlParams = new URLSearchParams(location.search);
     const wanted = urlParams.get('post') || location.hash.replace('#','');
     const isSingle = wanted !== '';
     if(isSingle) document.getElementById('showAll').style.display='block';
-    for(const f of files){
-      if(!f.name.endsWith('.md')) continue;
-      const r = await fetch(f.download_url);
+    for(const fname of files){
+      const r = await fetch('posts/' + fname);
       const text = await r.text();
-      let title = f.name.replace('.md','');
+      let title = fname.replace('.md','');
       let date = '';
       let image = '';
       let body = text;
