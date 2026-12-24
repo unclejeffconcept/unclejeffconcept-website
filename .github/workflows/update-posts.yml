@@ -1,0 +1,22 @@
+name: Update posts list
+on:
+  push:
+    paths:
+      - 'posts/**'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make posts.json
+        run: |
+          ls posts/*.md | sed 's|posts/||' | python3 -c "import sys, json; print(json.dumps([l.strip() for l in sys.stdin]))" > posts.json
+          cat posts.json
+      - name: Save posts.json
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Auto update posts.json"
+          file_pattern: posts.json
