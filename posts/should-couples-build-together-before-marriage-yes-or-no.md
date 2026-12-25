@@ -1,6 +1,6 @@
 ---
 title: SHOULD COUPLES BUILD TOGETHER BEFORE MARRIAGE? YES OR NO?
-image: ''
+image: /images/uploads/1000823505.jpg
 ---
 
 This is one question that always causes serious argument in Nigeria.
