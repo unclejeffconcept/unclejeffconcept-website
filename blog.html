@@ -48,6 +48,15 @@ header nav a{display:inline-block;background:#fff;color:#0A1F44;text-decoration:
 <a class="cat-btn" href="blog.html?cat=Relationship">❤️ Relationship & Life</a>
 <a class="cat-btn" href="blog.html?cat=Business">💼 Business & Hustle</a>
 </div>
+<div style="margin-top:14px;background:#fff;display:inline-block;padding:8px 12px;border-radius:20px">
+<label style="font-weight:800;font-size:13px;color:#111">Sort by: </label>
+<select id="sortSelect" onchange="load()" style="padding:6px;border-radius:10px;border:1px solid #ccc;font-weight:700">
+<option value="newest">Newest First</option>
+<option value="oldest">Oldest First</option>
+<option value="az">Title A - Z</option>
+<option value="za">Title Z - A</option>
+</select>
+</div>
 </header>
 <div class="container">
 <div style="background:#fff;border-radius:12px;padding:18px;margin-bottom:20px;box-shadow:0 2px 10px rgba(0,0,0,.08)">
@@ -84,12 +93,12 @@ async function load(){
       document.getElementById('posts').innerHTML='<p>No posts yet.</p>';
       return;
     }
-    files.sort().reverse();
     const urlParams = new URLSearchParams(location.search);
     const wanted = urlParams.get('post') || location.hash.replace('#','');
     const wantedCat = urlParams.get('cat') || '';
     const isSingle = wanted !== '';
     if(isSingle || wantedCat !== '') document.getElementById('showAll').style.display='block';
+    let allPosts = [];
     for(const fname of files){
       const r = await fetch('posts/' + fname);
       const text = await r.text();
@@ -112,22 +121,30 @@ async function load(){
           if(k==='category') category=val;
         });
       }
-      const slug = slugify(title);
+      allPosts.push({fname,title,date,image,category,body});
+    }
+    const sortBy = document.getElementById('sortSelect') ? document.getElementById('sortSelect').value : 'newest';
+    if(sortBy==='newest'){ allPosts.sort((a,b)=> new Date(b.date) - new Date(a.date)); }
+    if(sortBy==='oldest'){ allPosts.sort((a,b)=> new Date(a.date) - new Date(b.date)); }
+    if(sortBy==='az'){ allPosts.sort((a,b)=> a.title.localeCompare(b.title)); }
+    if(sortBy==='za'){ allPosts.sort((a,b)=> b.title.localeCompare(a.title)); }
+    for(const p of allPosts){
+      const slug = slugify(p.title);
       if(isSingle && slug !== wanted) continue;
-      if(wantedCat !== '' && category.toLowerCase().indexOf(wantedCat.toLowerCase()) === -1) continue;
+      if(wantedCat !== '' && p.category.toLowerCase().indexOf(wantedCat.toLowerCase()) === -1) continue;
       const postLink = 'https://unclejeffconcept.com.ng/blog.html?post=' + slug;
-      const waLink = 'https://wa.me/?text=' + encodeURIComponent('Read this from Build Smart Naija Blog: ' + title + ' ' + postLink);
+      const waLink = 'https://wa.me/?text=' + encodeURIComponent('Read this from Build Smart Naija Blog: ' + p.title + ' ' + postLink);
       const fbLink = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(postLink);
-      let displayBody = body;
+      let displayBody = p.body;
       let readMoreBtn = '';
-      if(!isSingle && body.length > 350){
-        displayBody = body.slice(0,350) + '...';
+      if(!isSingle && p.body.length > 350){
+        displayBody = p.body.slice(0,350) + '...';
         readMoreBtn = '<br><a class="read-btn" href="blog.html?post='+slug+'">Read More</a>';
       }
       let cleanBody = makeBold(displayBody).split('\n').join('<br>');
       const div=document.createElement('div');
       div.className='card';
-      div.innerHTML='<div class="cat-badge">'+category+'</div><h2>'+title+'</h2><div class="date">'+date+'</div>'+(image?'<img src="'+image+'">':'')+'<div class="body">'+cleanBody+'</div>'+readMoreBtn+'<br><a class="share-btn" href="'+waLink+'" target="_blank">Share on WhatsApp</a> <a class="share-btn" style="background:#1877F2" href="'+fbLink+'" target="_blank">Share on Facebook</a> <a class="share-btn" style="background:#0A1F44" href="#" onclick="navigator.clipboard.writeText(\''+postLink+'\');alert(\'Link copied! Now paste it anywhere - Instagram, TikTok, Email\');return false;">Copy Link</a>';
+      div.innerHTML='<div class="cat-badge">'+p.category+'</div><h2>'+p.title+'</h2><div class="date">'+p.date+'</div>'+(p.image?'<img src="'+p.image+'">':'')+'<div class="body">'+cleanBody+'</div>'+readMoreBtn+'<br><a class="share-btn" href="'+waLink+'" target="_blank">Share on WhatsApp</a> <a class="share-btn" style="background:#1877F2" href="'+fbLink+'" target="_blank">Share on Facebook</a> <a class="share-btn" style="background:#0A1F44" href="#" onclick="navigator.clipboard.writeText(\''+postLink+'\');alert(\'Link copied! Now paste it anywhere - Instagram, TikTok, Email\');return false;">Copy Link</a>';
       document.getElementById('posts').appendChild(div);
     }
     if(document.getElementById('posts').innerHTML===''){
