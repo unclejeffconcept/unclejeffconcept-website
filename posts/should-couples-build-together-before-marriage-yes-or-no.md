@@ -102,3 +102,9 @@ At Uncle Jeff Concept, we help couples and families in Nigeria and in diaspora -
 If you and your partner are ready to start, tap the WhatsApp button on this site and chat with us today.
 
 Your future home starts with one honest conversation.
+
+\---
+
+READ ALSO:
+
+\<a href="blog.html?post=should-couples-build-together-before-marriage-yes-or-no">👉 Should Couples Build Together Before Marriage? Yes Or No?\</a>
