@@ -1,5 +1,7 @@
 ---
 title: 5 MISTAKES THAT MAKE BUILDING EXPENSIVE IN NIGERIA (AND HOW TO AVOID THEM)
+date: 2026-12-21
+category: Building
 image: /images/uploads/1000820246.jpg
 ---
 
