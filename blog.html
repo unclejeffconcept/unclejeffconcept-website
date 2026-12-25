@@ -123,11 +123,12 @@ async function load(){
       }
       allPosts.push({fname,title,date,image,category,body});
     }
-    const sortBy = document.getElementById('sortSelect') ? document.getElementById('sortSelect').value : 'newest';
-    if(sortBy==='newest'){ allPosts.sort((a,b)=> new Date(b.date) - new Date(a.date)); }
-    if(sortBy==='oldest'){ allPosts.sort((a,b)=> new Date(a.date) - new Date(b.date)); }
-    if(sortBy==='az'){ allPosts.sort((a,b)=> a.title.localeCompare(b.title)); }
-    if(sortBy==='za'){ allPosts.sort((a,b)=> b.title.localeCompare(a.title)); }
+const sortBy = document.getElementById('sortSelect') ? document.getElementById('sortSelect').value : 'newest';
+function toDate(d){ var t = new Date(String(d||'').trim()); return isNaN(t) ? new Date(0) : t; }
+if(sortBy==='newest'){ allPosts.sort((a,b)=> toDate(b.date) - toDate(a.date)); }
+if(sortBy==='oldest'){ allPosts.sort((a,b)=> toDate(a.date) - toDate(b.date)); }
+if(sortBy==='az'){ allPosts.sort((a,b)=> a.title.localeCompare(b.title)); }
+if(sortBy==='za'){ allPosts.sort((a,b)=> b.title.localeCompare(a.title)); }
     for(const p of allPosts){
       const slug = slugify(p.title);
       if(isSingle && slug !== wanted) continue;
