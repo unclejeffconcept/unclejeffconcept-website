@@ -1,5 +1,7 @@
 ---
 title: SHOULD COUPLES BUILD TOGETHER BEFORE MARRIAGE? YES OR NO?
+date: 2026-12-25
+category: Relationship & Life
 image: /images/uploads/1000823505.jpg
 ---
 
