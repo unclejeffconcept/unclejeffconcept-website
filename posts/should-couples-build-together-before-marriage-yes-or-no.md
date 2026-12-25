@@ -108,3 +108,5 @@ Your future home starts with one honest conversation.
 READ ALSO:
 
 \<a href="blog.html?post=should-couples-build-together-before-marriage-yes-or-no">👉 Should Couples Build Together Before Marriage? Yes Or No?\</a>
+
+\<a href="blog.html?post=5-mistakes-to-avoid-when-building-in-nigeria">👉 5 Mistakes To Avoid When Building In Nigeria\</a>
