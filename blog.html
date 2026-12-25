@@ -4,7 +4,9 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6870865245176904" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Build Smart Naija Blog - By Uncle Jeff Concept</title>
+<meta name="description" content="Build Smart Naija Blog by Uncle Jeff Concept - Building in Nigeria, House Designs, Relationship & Life, Business & Hustle, Website Design. Real tips for Nigerians at home and in USA, UK, Canada.">
+<meta name="keywords" content="Building in Nigeria, House Design, Relationship & Life, Business & Hustle, Website Design Nigeria, Build Smart Naija, Uncle Jeff Concept">
+<title>Build Smart Naija Blog - Building, Relationship & Business | By Uncle Jeff Concept</title>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f8f8f8;color:#222}
 header{background:#0A1F44;color:#fff;padding:20px;text-align:center}
@@ -23,12 +25,14 @@ header nav a{display:inline-block;background:#fff;color:#0A1F44;text-decoration:
 .read-btn{display:inline-block;background:#0A1F44;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;margin-top:10px;font-weight:700}
 #showAll{display:none;text-align:center;margin-bottom:15px}
 #showAll a{background:#0A1F44;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:700}
+.cat-btn{display:inline-block;background:#FFCC00;color:#111;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:800;font-size:13px;margin:4px}
+.cat-btn:hover{background:#fff}
 </style>
 </head>
 <body>
 <header>
 <h1>Build Smart Naija Blog</h1>
-<p>By Uncle Jeff Concept - Build Smart, Strong & Affordable Houses in Nigeria</p>
+<p>By Uncle Jeff Concept - Building, House Designs, Relationship & Life, Business & Hustle in Nigeria</p>
 <nav>
 <a href="index.html">Home</a>
 <a href="blog.html">Blog</a>
@@ -37,89 +41,4 @@ header nav a{display:inline-block;background:#fff;color:#0A1F44;text-decoration:
 <a href="contact.html">Contact</a>
 <a href="admin/">Post New</a>
 </nav>
-</header>
-<div class="container">
-<div id="showAll"><a href="blog.html">Show All Posts</a></div>
-<div id="loading">Loading posts...</div>
-<div id="posts"></div>
-</div>
-<script>
-function slugify(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-function makeBold(txt){
-  var BS = String.fromCharCode(92);
-  txt = txt.split(BS + '*').join('*');
-  var parts = txt.split('**');
-  var out = '';
-  for(var i=0;i<parts.length;i++){
-    if(i % 2 === 1){ out += '<b>' + parts[i] + '</b>'; }
-    else { out += parts[i]; }
-  }
-  return out;
-}
-async function load(){
-  document.getElementById('posts').innerHTML='';
-  document.getElementById('showAll').style.display='none';
-  document.getElementById('loading').style.display='block';
-  document.getElementById('loading').innerHTML='Loading posts...';
-  try{
-    const listRes = await fetch('posts.json');
-    const files = await listRes.json();
-    document.getElementById('loading').style.display='none';
-    if(!Array.isArray(files) || files.length===0){
-      document.getElementById('posts').innerHTML='<p>No posts yet.</p>';
-      return;
-    }
-    files.sort().reverse();
-    const urlParams = new URLSearchParams(location.search);
-    const wanted = urlParams.get('post') || location.hash.replace('#','');
-    const isSingle = wanted !== '';
-    if(isSingle) document.getElementById('showAll').style.display='block';
-    for(const fname of files){
-      const r = await fetch('posts/' + fname);
-      const text = await r.text();
-      let title = fname.replace('.md','');
-      let date = '';
-      let image = '';
-      let body = text;
-      if(text.startsWith('---')){
-        const end = text.indexOf('---',3);
-        const fm = text.slice(3,end);
-        body = text.slice(end+3).trim();
-        fm.split('\n').forEach(line=>{
-          const p = line.split(':');
-          const k = p[0].trim();
-          const val = p.slice(1).join(':').trim().replace(/^"|"$/g,'');
-          if(k==='title') title=val;
-          if(k==='date') date=val;
-          if(k==='image') image=val;
-        });
-      }
-      const slug = slugify(title);
-      if(isSingle && slug !== wanted) continue;
-      const postLink = 'https://unclejeffconcept.com.ng/blog.html?post=' + slug;
-      const waLink = 'https://wa.me/?text=' + encodeURIComponent('Read this from Build Smart Naija Blog: ' + title + ' ' + postLink);
-      const fbLink = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(postLink);
-      let displayBody = body;
-      let readMoreBtn = '';
-      if(!isSingle && body.length > 350){
-        displayBody = body.slice(0,350) + '...';
-        readMoreBtn = '<br><a class="read-btn" href="blog.html?post='+slug+'">Read More</a>';
-      }
-      let cleanBody = makeBold(displayBody).split('\n').join('<br>');
-      const div=document.createElement('div');
-      div.className='card';
-      div.innerHTML='<h2>'+title+'</h2><div class="date">'+date+'</div>'+(image?'<img src="'+image+'">':'')+'<div class="body">'+cleanBody+'</div>'+readMoreBtn+'<br><a class="share-btn" href="'+waLink+'" target="_blank">Share on WhatsApp</a> <a class="share-btn" style="background:#1877F2" href="'+fbLink+'" target="_blank">Share on Facebook</a> <a class="share-btn" style="background:#0A1F44" href="#" onclick="navigator.clipboard.writeText(\''+postLink+'\');alert(\'Link copied! Now paste it anywhere - Instagram, TikTok, Email\');return false;">Copy Link</a>';
-      document.getElementById('posts').appendChild(div);
-    }
-    if(isSingle && document.getElementById('posts').innerHTML===''){
-      document.getElementById('posts').innerHTML='<p>Post not found. <a href="blog.html">See all posts</a></p>';
-    }
-    window.scrollTo(0,0);
-  }catch(e){
-    document.getElementById('loading').innerHTML='Could not load posts. Please refresh.';
-  }
-}
-load();
-</script>
-</body>
-</html>
+<div
